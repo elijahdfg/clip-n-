@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clip & Co — Luxury Grooming</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* small helper for light mode switch */
+    .light body { background: #f7f7f8; color: #0a0a0a; }
+  </style>
+</head>
+<body class="bg-[#0A0A0A] text-white font-sans transition-colors duration-200">
+  <!-- NAV + mobile menu + theme toggle -->
+  <nav class="flex justify-between items-center px-6 py-4 border-b border-white/10">
+    <div class="flex items-center gap-4">
+      <h1 class="text-xl font-bold tracking-wide">CLIP & CO</h1>
+    </div>
+    <div class="hidden md:flex gap-8 items-center text-sm">
+      <a href="index.html" class="hover:text-gray-300">Home</a>
+      <a href="services.html" class="hover:text-gray-300">Services</a>
+      <a href="barber.html" class="hover:text-gray-300">Barbers</a>
+      <a href="booking.html" class="hover:text-gray-300">Bookings</a>
+      <a href="admin.html" class="hover:text-gray-300">Admin</a>
+      <button id="themeToggle" class="bg-white text-black px-4 py-1 rounded">🌙</button>
+    </div>
+    <div class="md:hidden flex items-center gap-3">
+      <button id="themeToggleMobile" class="bg-white text-black px-3 py-1 rounded">🌙</button>
+      <button id="mobileBtn" aria-label="menu" class="p-2">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobileMenu" class="hidden md:hidden px-6 py-4 border-b border-white/10">
+    <a href="index.html" class="block py-2">Home</a>
+    <a href="services.html" class="block py-2">Services</a>
+    <a href="barber.html" class="block py-2">Barbers</a>
+    <a href="booking.html" class="block py-2">Bookings</a>
+    <a href="admin.html" class="block py-2">Admin</a>
+  </div>
+  <script>
+    const mobileBtn = document.getElementById('mobileBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileBtn) mobileBtn.addEventListener('click', ()=> mobileMenu.classList.toggle('hidden'));
+    function setTheme(isLight){
+      if(isLight) document.documentElement.classList.add('light');
+      else document.documentElement.classList.remove('light');
+      const text = isLight ? '☀️' : '🌙';
+      document.getElementById('themeToggle') && (document.getElementById('themeToggle').textContent = text);
+      document.getElementById('themeToggleMobile') && (document.getElementById('themeToggleMobile').textContent = text);
+    }
+    document.getElementById('themeToggle')?.addEventListener('click', ()=> {
+      setTheme(!document.documentElement.classList.contains('light'));
+    });
+    document.getElementById('themeToggleMobile')?.addEventListener('click', ()=> {
+      setTheme(!document.documentElement.classList.contains('light'));
+    });
+  </script>
+  <!-- HERO -->
+  <header class="px-6 md:px-20 py-20">
+    <div class="max-w-4xl">
+      <h2 class="text-4xl md:text-6xl font-bold leading-tight">Luxury Grooming for the Modern Man</h2>
+      <p class="text-gray-400 mt-6 text-lg max-w-2xl">
+        Where precision meets comfort. Book premium grooming sessions with top-rated barbers — all powered by a seamless tech-forward experience.
+      </p>
+      <div class="mt-8 flex gap-4">
+        <a href="booking.html" class="bg-white text-black px-6 py-3 rounded-lg font-medium">Schedule a Session</a>
+        <a href="services.html" class="border border-white/20 px-6 py-3 rounded-lg">View Services</a>
+      </div>
+    </div>
+  </header>
+  <!-- FEATURES -->
+  <section class="px-6 md:px-20 py-16 bg-[#0f0f10] border-t border-white/10">
+    <h3 class="text-2xl font-semibold mb-8">Why Choose Clip & Co?</h3>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="p-6 border border-white/10 rounded-xl bg-black/30">
+        <h4 class="text-lg font-semibold">Top-tier Barbers</h4>
+        <p class="text-gray-400 mt-3">Vetted experts who deliver consistency and excellence.</p>
+      </div>
+      <div class="p-6 border border-white/10 rounded-xl bg-black/30">
+        <h4 class="text-lg font-semibold">Tech-Forward Bookings</h4>
+        <p class="text-gray-400 mt-3">Seamless scheduling, reminders and payments.</p>
+      </div>
+      <div class="p-6 border border-white/10 rounded-xl bg-black/30">
+        <h4 class="text-lg font-semibold">Luxury Experience</h4>
+        <p class="text-gray-400 mt-3">A premium feeling from interface to chair.</p>
+      </div>
+    </div>
+  </section>
+  <section class="px-6 md:px-20 py-20 text-center">
+    <h3 class="text-3xl font-semibold">Ready for a premium grooming experience?</h3>
+    <p class="text-gray-400 mt-4">Book now and step into the next era of luxury grooming.</p>
+    <a href="booking.html" class="mt-8 inline-block bg-white text-black px-8 py-3 rounded-lg font-medium">Book Your Slot</a>
+  </section>
+  <footer class="text-center py-8 text-gray-500 text-sm border-t border-white/10">
+    © 2025 Clip & Co. All rights reserved.
+  </footer>
+</body>
+</html>
